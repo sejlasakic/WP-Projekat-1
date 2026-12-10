@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studentski kviz</title>
+    <link rel="stylesheet" href="kviz.css">
+</head>
+<body>
+
+    <header>
+        <h1>K V I Z</h1>
+        <p>Dobrodošli u studentski kviz!</p>
+        <p>Testirajte svoje znanje o HTML-u i osnovama weba.</p>
+    </header>
+
+    <main>
+        <form>
+
+            <div class="pitanje">
+                <h3>1. Šta predstavlja HTML?</h3>
+
+                <label>
+                    <input type="radio" name="q1" value="a">
+                    HyperText Markup Language
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    HighText Machine Language
+                </label>
+
+                <label>
+                    <input type="radio" name="q1" value="c">
+                    Home Tool Markup Language
+                </label>
+            </div>
+
+            <div class="pitanje">
+                <h3>2. Koje oznake se koriste za naslove u HTML-u?</h3>
+
+                <label>
+                    <input type="checkbox" name="q2" value="h1">
+                    &lt;h1&gt;
+                </label>
+
+                <label>
+                    <input type="checkbox" name="q2" value="h2">
+                    &lt;h2&gt;
+                </label>
+
+                <label>
+                    <input type="checkbox" name="q2" value="p">
+                    &lt;p&gt;
+                </label>
+
+                <label>
+                    <input type="checkbox" name="q2" value="h3">
+                    &lt;h3&gt;
+                </label>
+            </div>
+
+            <div class="pitanje">
+                <h3>3. Koja oznaka se koristi za umetanje slike?</h3>
+
+                <label>
+                    <input type="radio" name="q3" value="a">
+                    &lt;image&gt;
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    &lt;img&gt;
+                </label>
+
+                <label>
+                    <input type="radio" name="q3" value="c">
+                    &lt;picture&gt;
+                </label>
+            </div>
+
+            <div class="pitanje">
+                <h3>4. Koje od navedenog možemo raditi pomoću CSS-a?</h3>
+
+                <label>
+                    <input type="checkbox" name="q4" value="boje">
+                    Mijenjati boje teksta
+                </label>
+
+                <label>
+                    <input type="checkbox" name="q4" value="font">
+                    Mijenjati font
+                </label>
+
+                <label>
+                    <input type="checkbox" name="q4" value="raspored">
+                    Uređivati raspored elemenata
+                </label>
+
+                <label>
+                    <input type="checkbox" name="q4" value="baza">
+                    Kreirati bazu podataka
+                </label>
+            </div>
+
+            <div class="pitanje">
+                <h3>5. Koja oznaka se koristi za kreiranje linka?</h3>
+
+                <label>
+                    <input type="radio" name="q5" value="a">
+                    &lt;link&gt;
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="b">
+                    &lt;a&gt;
+                </label>
+
+                <label>
+                    <input type="radio" name="q5" value="c">
+                    &lt;href&gt;
+                </label>
+            </div>
+
+            <button type="button" onclick="provjeriKviz()">
+    Provjerite odgovore
+</button>
+
+<div id="rezultat"></div>
+
+        </form>
+    </main>
+
+    <footer>
+        Created by Šejla Sakić 
+        <br>
+       
+    </footer>
+<script src="kviz.js"></script>
+</body>
+</html>
