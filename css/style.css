@@ -1,0 +1,413 @@
+:root {
+    --navy: #0e2a6b;
+    --blue: #1f4fb8;
+    --sky: #e7effc;
+    --bg: #fbf9f5;
+    --gold: #f4b73f;
+    --text: #26364b;
+    --muted: #65758b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.header {
+    background: white;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #dbe5f5;
+    box-shadow: 0 2px 12px rgba(14, 42, 107, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo img {
+    height: 56px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.logo-text h2 {
+    color: var(--navy);
+    font-size: 20px;
+}
+
+.logo-text span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-link,
+.dropbtn {
+    text-decoration: none;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover,
+.dropbtn:hover,
+.dropdown:hover .dropbtn {
+    background: var(--sky);
+    color: var(--blue);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 230px;
+    padding: 6px;
+    background: white;
+    border: 1px solid #dbe5f5;
+    box-shadow: 0 14px 30px rgba(14, 42, 107, 0.15);
+    border-radius: 12px;
+    z-index: 200;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 11px 14px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.dropdown-content a:hover {
+    background: var(--sky);
+    color: var(--blue);
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    color: var(--text);
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(251, 249, 245, 1) 0%,
+            rgba(251, 249, 245, 0.96) 25%,
+            rgba(251, 249, 245, 0.65) 50%,
+            rgba(251, 249, 245, 0.05) 100%
+        ),
+        url("../images/studenti.jpg") right center / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 560px;
+}
+
+.welcome {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.15;
+    margin: 16px 0 20px;
+    color: var(--navy);
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    max-width: 500px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.hero-button:hover {
+    background: var(--blue);
+    transform: translateY(-3px);
+}
+
+.section {
+    padding: 75px 10%;
+    text-align: center;
+}
+
+.section-heading span {
+    color: var(--blue);
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    margin: 10px 0 24px;
+    color: var(--navy);
+}
+
+.about p {
+    max-width: 780px;
+    margin: auto;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.programs {
+    background: var(--sky);
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 35px;
+    width: 100%;
+}
+
+.program-card {
+    min-width: 0;
+    background: white;
+    padding: 34px 26px;
+    border-radius: 14px;
+    border-top: 5px solid var(--blue);
+    box-shadow: 0 4px 16px rgba(14, 42, 107, 0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.program-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(14, 42, 107, 0.14);
+}
+
+.program-icon {
+    font-size: 38px;
+    margin-bottom: 14px;
+}
+
+.program-card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.program-card p {
+    color: var(--muted);
+}
+
+.student-section {
+    text-align: center;
+    padding: 65px 20px;
+    background: var(--navy);
+    color: white;
+}
+
+.student-section h2 {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    margin-bottom: 12px;
+}
+
+.student-section p {
+    color: #d6e3fa;
+}
+
+.student-icon {
+    display: block;
+    font-size: 45px;
+    margin-top: 18px;
+}
+
+#pageContainer {
+    display: none;
+    padding: 24px 5%;
+    background: var(--sky);
+}
+
+#backHome {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--navy);
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: background 0.2s;
+}
+
+#backHome:hover {
+    background: var(--blue);
+}
+
+#contentFrame {
+    display: block;
+    width: 100%;
+    height: 78vh;
+    min-height: 500px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 16px rgba(14, 42, 107, 0.1);
+}
+
+
+footer {
+    background: #0a1f4d;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 1.8;
+}
+
+footer p {
+    color: #b9c9e6;
+    font-size: 13px;
+}
+
+
+@media (max-width: 900px) {
+
+    .header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .program-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 50px 6%;
+        background:
+            linear-gradient(
+                rgba(251, 249, 245, 0.88),
+                rgba(251, 249, 245, 0.88)
+            ),
+            url("../images/studenti.jpg") center / cover no-repeat;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .header {
+        padding: 15px 4%;
+    }
+
+    .navigation {
+        gap: 2px;
+    }
+
+    .nav-link,
+    .dropbtn {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .dropdown-content {
+        left: auto;
+        right: 0;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 40px 6%;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+
+    .program-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .program-card {
+        padding: 28px 20px;
+    }
+
+    #pageContainer {
+        padding: 15px 3%;
+    }
+
+    #contentFrame {
+        min-height: 450px;
+        height: 75vh;
+    }
+}
