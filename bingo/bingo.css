@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    color: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background-color: #ffffff;
+    max-width: 750px;
+    width: 100%;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(3, 105, 161, 0.15);
+    text-align: center;
+}
+
+h1 {
+    color: #0369a1;
+    font-size: 2.3rem;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #0284c7;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto 25px auto;
+    border: 3px solid #0284c7;
+}
+
+.bingo-header {
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 1.6rem;
+    letter-spacing: 10px;
+    padding: 12px;
+    border: 2px solid #0284c7;
+}
+
+td {
+    width: 20%;
+    height: 95px;
+    border: 2px solid #7dd3fc;
+    padding: 8px;
+    font-size: 0.88rem;
+    background-color: #f8fafc;
+    color: #1e3a8a;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
+}
+
+td:hover {
+    background-color: #e0f2fe;
+}
+
+.free-space {
+    background-color: #bae6fd;
+    color: #0369a1;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.rules {
+    background-color: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    padding: 12px 15px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+    color: #0c4a6e;
+    font-size: 0.95rem;
+}
+
+.rules p {
+    margin: 4px 0;
+}
+
+.btn-pdf {
+    background-color: #0284c7;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    transition: background-color 0.2s ease;
+}
+
+.btn-pdf:hover {
+    background-color: #0369a1;
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        padding: 0;
+        min-height: auto;
+        display: block;
+    }
+
+    .container {
+        box-shadow: none;
+        max-width: 100%;
+        padding: 10px;
+        border-radius: 0;
+    }
+
+    .btn-pdf {
+        display: none;
+    }
+}
