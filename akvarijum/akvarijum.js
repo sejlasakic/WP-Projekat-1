@@ -1,40 +1,39 @@
-
 const FISH = [
-  { name: "Zlatna",     src:"../images/ribice/zlatna.png"},
-  { name: "Hobotnica",  src: "../images/ribice/hobotnica.png"},
-  { name: "Roza",   src: "../images/ribice/roza.png"},
-  { name: "Crvena", src: "../images/ribice/crvena.png"},
-  { name: "Morski konjic",      src: "../images/ribice/morskikonjic.png"},
-  { name: "Plava",  src: "../images/ribice/plava.png" },
-  { name: "Zelena",  src: "../images/ribice/zelena.png" },
-  { name: "Žuta",  src: "../images/ribice/zuta.png" },
+  { name: "Zlatna ribica", src: "../images/ribice/zlatna.png" },
+  { name: "Roza",          src: "../images/ribice/roza.png" },
+  { name: "Crvena",        src: "../images/ribice/crvena.png" },
+  { name: "Plava",         src: "../images/ribice/plava.png" },
+  { name: "Zelena",        src: "../images/ribice/zelena.png" },
+  { name: "Žuta",          src: "../images/ribice/zuta.png" },
+  { name: "Konjic",        src: "../images/ribice/morskikonjic.png" },
+  { name: "Hobotnica",     src: "../images/ribice/hobotnica.png" },
 ];
 
 const DECOR = [
-  { name: "Alge",   src: "../images/ribice/alge.png" },
-  { name: "Koral",   src: "../images/ribice/koral.png" },
-  { name: "Kamen",   src: "../images/ribice/kamen.png" },
-  { name: "Školjka 1",   src: "../images/ribice/skoljka1.png" },
-  { name: "Školjka 2",   src: "../images/ribice/skoljka2.png" },
-  { name: "Školjka 3",   src: "../images/ribice/skoljka3.png" },
-  { name: "Zvijezda",   src: "../images/ribice/zvijezda.png" },
-  { name: "Rak",     src: "../images/ribice/rak.png",   }
+  { name: "Rak",       src: "../images/ribice/rak.png" },
+  { name: "Zvijezda",  src: "../images/ribice/zvijezda.png" },
+  { name: "Alge",      src: "../images/ribice/alge.png" },
+  { name: "Koral",     src: "../images/ribice/koral.png" },
+  { name: "Kamen",     src: "../images/ribice/kamen.png" },
+  { name: "Školjka 1", src: "../images/ribice/skoljka1.png" },
+  { name: "Školjka 2", src: "../images/ribice/skoljka2.png" },
+  { name: "Školjka 3", src: "../images/ribice/skoljka3.png" },
 ];
 
 const SAND = [
-  { name: "Svijetli", src: "slike/pijesak/pijesak1.jpg", color: "#e8d3a0" },
-  { name: "Tamni",    src: "slike/pijesak/pijesak2.jpg", color: "#a98f64" },
-  { name: "Bijeli",   src: "slike/pijesak/pijesak3.jpg", color: "#f4efe2" },
-  { name: "Šljunak",  src: "slike/pijesak/pijesak4.jpg", color: "#8a8a85" }
+  { name: "Tamni", color: "#987640" },
+  { name: "Svijetli", color: "#dec58c" },
+  { name: "Bijeli", color: "#e5d9bb" },
+  { name: "Šljunak", color: "#939377" }
 ];
 
-const WATER_COLORS = ["#2a8fbd", "#1fb5a8", "#3d5fb8", "#6fc7e8", "#3a9d6a"];
+const WATER_COLORS = ["#2a8fbd", "#1fb5a8", "#3d5fb8", "#6fc7e8"];
 
 const $ = (s) => document.querySelector(s);
-const board = $("#board"), sandEl = $("#sand"), tray = $("#tray");
+const board = $("#board"), sandEl = $("#sand");
 const LISTS = { fish: FISH, decor: DECOR, sand: SAND };
 let swimming = true;
-let state = { water: WATER_COLORS[0], sand: 0 };
+let state = { water: WATER_COLORS[0], sand: 1 };
 
 function makeVisual(entry, width) {
   const showEmoji = () => {
@@ -51,34 +50,37 @@ function makeVisual(entry, width) {
   return img;
 }
 
-document.querySelectorAll("[data-tray]").forEach((b) =>
-  b.addEventListener("click", () => openTray(b.dataset.tray, b))
+function panelButton(thumbContent, label, onClick) {
+  const b = document.createElement("button");
+  const thumb = document.createElement("div");
+  thumb.className = "thumb";
+  if (typeof thumbContent === "string") thumb.innerHTML = thumbContent;
+  else thumb.appendChild(thumbContent);
+  b.append(thumb, label);
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+["fish", "decor"].forEach((kind) =>
+  LISTS[kind].forEach((entry, idx) =>
+    $("#addGrid").appendChild(panelButton(makeVisual(entry), entry.name, () => addItem(kind, idx)))
+  )
 );
 
-function openTray(kind, btn) {
-  const same = !tray.hidden && tray.dataset.kind === kind;
-  document.querySelectorAll("[data-tray]").forEach((x) => x.classList.remove("active"));
-  if (same) { tray.hidden = true; return; }
-  btn.classList.add("active");
-  tray.hidden = false;
-  tray.dataset.kind = kind;
-  tray.innerHTML = "";
-  LISTS[kind].forEach((entry, idx) => {
-    const b = document.createElement("button");
-    const thumb = document.createElement("div");
-    thumb.className = "thumb";
-    if (kind === "sand") {
-      thumb.innerHTML = `<div style="width:60px;height:36px;border-radius:6px;background:${entry.color} url('${entry.src}') center/cover"></div>`;
-    } else {
-      thumb.appendChild(makeVisual(entry));
-    }
-    b.append(thumb, entry.name);
-    b.addEventListener("click", () => {
-      if (kind === "sand") setSand(idx);
-      else addItem(kind, idx);
-    });
-    tray.appendChild(b);
-  });
+SAND.forEach((entry, idx) =>
+  $("#sandGrid").appendChild(panelButton(
+    `<div class="swatch" style="background:${entry.color} url('${entry.src}') center/cover"></div>`,
+    entry.name, () => setSand(idx)))
+);
+
+WATER_COLORS.forEach((c, i) =>
+  $("#waterGrid").appendChild(panelButton(
+    `<div class="swatch" style="background:${c}"></div>`,
+    "Nijansa " + (i + 1), () => setWater(c)))
+);
+
+function markActive(gridId, idx) {
+  document.querySelectorAll(`#${gridId} button`).forEach((b, i) => b.classList.toggle("on", i === idx));
 }
 
 function setSand(idx) {
@@ -89,22 +91,14 @@ function setSand(idx) {
   const test = new Image();
   test.onload = () => (sandEl.style.backgroundImage = `url('${s.src}')`);
   test.src = s.src;
+  markActive("sandGrid", idx);
 }
 
 function setWater(color) {
   state.water = color;
   board.style.setProperty("--water", color);
-  $("#waterPicker").value = color;
+  markActive("waterGrid", WATER_COLORS.indexOf(color));
 }
-
-WATER_COLORS.forEach((c) => {
-  const b = document.createElement("button");
-  b.style.background = c;
-  b.title = c;
-  b.addEventListener("click", () => setWater(c));
-  $("#swatches").appendChild(b);
-});
-$("#waterPicker").addEventListener("input", (e) => setWater(e.target.value));
 
 
 function applyTransform(el) {
@@ -113,6 +107,7 @@ function applyTransform(el) {
 
 function addItem(kind, idx, saved) {
   const entry = LISTS[kind][idx];
+  if (!entry) return;
   const el = document.createElement("div");
   el.className = "item " + kind;
   el.dataset.kind = kind;
@@ -140,11 +135,12 @@ function makeDraggable(el) {
   del.addEventListener("click", () => el.remove());
   el.appendChild(del);
 
-  let offX, offY;
+  let offX, offY, startX, startY;
   el.addEventListener("pointerdown", (e) => {
     const r = board.getBoundingClientRect();
     offX = e.clientX - r.left - el.offsetLeft;
     offY = e.clientY - r.top - el.offsetTop;
+    startX = e.clientX; startY = e.clientY;
     el.setPointerCapture(e.pointerId);
     el.classList.add("dragging");
   });
@@ -155,7 +151,14 @@ function makeDraggable(el) {
     el.style.top = e.clientY - r.top - offY + "px";
   });
   const end = () => el.classList.remove("dragging");
-  el.addEventListener("pointerup", end);
+  el.addEventListener("pointerup", (e) => {
+    end();
+    if (Math.abs(e.clientX - startX) < 5 && Math.abs(e.clientY - startY) < 5) {
+      const wasSelected = el.classList.contains("selected");
+      deselectAll();
+      if (!wasSelected) el.classList.add("selected");
+    }
+  });
   el.addEventListener("pointercancel", end);
 
 
@@ -169,6 +172,13 @@ function makeDraggable(el) {
 
   el.addEventListener("dblclick", () => flip(el));
 }
+
+function deselectAll() {
+  board.querySelectorAll(".item.selected").forEach((x) => x.classList.remove("selected"));
+}
+board.addEventListener("pointerdown", (e) => {
+  if (e.target === board || e.target === sandEl) deselectAll();
+});
 
 function flip(el) {
   el.dataset.flip = -el.dataset.flip;
@@ -193,7 +203,7 @@ requestAnimationFrame(swim);
 
 $("#swimBtn").addEventListener("click", (e) => {
   swimming = !swimming;
-  e.target.textContent = swimming ? "⏸ Zaustavi plivanje" : "▶ Pokreni plivanje";
+  e.target.textContent = swimming ? "⏸ Zaustavi" : "▶ Pokreni";
 });
 
 
@@ -208,15 +218,73 @@ setInterval(() => {
 }, 900);
 
 
-$("#saveBtn").addEventListener("click", () => {
+function fishAt(x, y) {
+  const all = [...board.querySelectorAll(".fish")].reverse(); 
+  return all.find((f) => {
+    const r = f.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  });
+}
+
+function feed(fish) {
+  const s = Math.min(3, +fish.dataset.scale + 0.15);  
+  fish.dataset.scale = s.toFixed(2);
+  applyTransform(fish);
+
+  fish.classList.remove("eating");
+  void fish.offsetWidth;         
+  fish.classList.add("eating");
+
+  const yum = document.createElement("span");
+  yum.className = "yum";
+  yum.textContent = s >= 3 ? "Sita sam!" : "Njam!";
+  yum.style.left = fish.offsetLeft + fish.offsetWidth / 2 + "px";
+  yum.style.top = fish.offsetTop + "px";
+  board.appendChild(yum);
+  yum.addEventListener("animationend", () => yum.remove());
+}
+
+$("#food").addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  const piece = document.createElement("div");
+  piece.className = "food-drag";
+  piece.textContent = "🍤";
+  document.body.appendChild(piece);
+  let target = null;
+
+  const move = (ev) => {
+    piece.style.left = ev.clientX + "px";
+    piece.style.top = ev.clientY + "px";
+    const f = fishAt(ev.clientX, ev.clientY);
+    if (f !== target) {
+      if (target) target.classList.remove("target");
+      if (f) f.classList.add("target");
+      target = f;
+    }
+  };
+  const up = (ev) => {
+    document.removeEventListener("pointermove", move);
+    document.removeEventListener("pointerup", up);
+    piece.remove();
+    if (target) target.classList.remove("target");
+    const f = fishAt(ev.clientX, ev.clientY);
+    if (f) feed(f);
+  };
+  move(e);
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerup", up);
+});
+
+
+function saveAquarium() {
   const items = [...board.querySelectorAll(".item")].map((el) => ({
     kind: el.dataset.kind, idx: +el.dataset.idx,
     left: el.style.left, top: el.style.top,
     scale: el.dataset.scale, flip: el.dataset.flip
   }));
   localStorage.setItem("akvarijum", JSON.stringify({ state, items }));
-  alert("Akvarijum je snimljen!");
-});
+}
+window.addEventListener("beforeunload", saveAquarium);
 
 function loadAquarium() {
   const data = localStorage.getItem("akvarijum");
@@ -275,7 +343,7 @@ $("#mailSend").addEventListener("click", () => {
 });
 
 setWater(WATER_COLORS[0]);
-setSand(0);
+setSand(1);
 if (!loadAquarium()) {
-  addItem("fish", 0); addItem("fish", 1); addItem("decor", 0); addItem("decor", 1);
+  addItem("fish", 0); addItem("fish", 1); addItem("decor", 2); addItem("decor", 3);
 }

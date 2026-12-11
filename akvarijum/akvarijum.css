@@ -10,28 +10,11 @@ body {
 }
 
 h1 {
-  margin: 12px 0 4px;
+  margin: 10px 0 4px;
   color: #4b382a;
   text-shadow: 1px 1px 1px rgba(0,0,0,0.2);
   font-size: 24px;
 }
-
-.toolbar {
-  background: rgba(255, 255, 255, 0.9);
-  padding: 8px 14px;
-  border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 8px;
-  max-width: 96%;
-  position: relative;
-  z-index: 5;
-}
-.sep { width: 1px; height: 24px; background: #cbb89a; }
-.label { font-size: 14px; color: #4b382a; }
 
 button {
   background: #8b5e3c;
@@ -47,42 +30,70 @@ button:hover { background: #70472b; }
 button.active { background: #4b382a; }
 button.secondary { background: #b9a58c; }
 
-#swatches button {
-  width: 26px; height: 26px; padding: 0;
-  border-radius: 50%; border: 2px solid white;
-  box-shadow: 0 1px 4px rgba(0,0,0,.4);
-}
-#waterPicker { width: 34px; height: 30px; border: none; background: none; cursor: pointer; }
-
-.tray {
+.layout {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  background: rgba(255,255,255,.9);
-  padding: 8px 12px;
-  border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(0,0,0,.2);
-  max-width: 96%;
-  margin-bottom: 6px;
-  z-index: 5;
+  gap: 14px;
+  padding: 6px 14px;
 }
-.tray[hidden] { display: none; }
-.tray button {
-  background: #fff5e6; color: #4b382a;
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  min-width: 82px; padding: 6px; font-size: 12px;
+
+.panel {
+  width: 210px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.panel h2 {
+  margin: 4px 0 8px;
+  font-size: 18px;
+  color: #4b382a;
+  border-bottom: 2px solid #cbb89a;
+  padding-bottom: 4px;
+}
+.panel h2:not(:first-child) { margin-top: 14px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.grid button {
+  background: #fff5e6;
+  color: #4b382a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  font-size: 12px;
   border: 2px solid transparent;
 }
-.tray button:hover { background: #f6d6ad; }
-.tray button.on { border-color: #8b5e3c; }
-.tray .thumb { height: 44px; display: flex; align-items: center; }
-.tray .thumb img { max-height: 44px; max-width: 70px; }
-.tray .thumb span { font-size: 36px; }
+.grid button:hover { background: #f6d6ad; }
+.grid button.on { border-color: #8b5e3c; }
+.grid .thumb { height: 40px; display: flex; align-items: center; justify-content: center; }
+.grid .thumb img { max-height: 40px; max-width: 70px; }
+.grid .thumb span { font-size: 30px; }
+.grid .swatch { width: 54px; height: 28px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+
+.center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
 #board {
   --water: #2a8fbd;
   position: relative;
-  width: 90%;
+  width: 100%;
   flex-grow: 1;
   background:
     linear-gradient(to bottom, rgba(255,255,255,.4), rgba(0,0,0,.28)),
@@ -92,7 +103,17 @@ button.secondary { background: #b9a58c; }
   box-shadow: inset 0 4px 25px rgba(0, 0, 0, 0.35);
   overflow: hidden;
   touch-action: none;
+  box-sizing: border-box;
 }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.actions button { min-width: 110px; }
 
 #sand {
   position: absolute;
@@ -114,7 +135,11 @@ button.secondary { background: #b9a58c; }
 .item img { display: block; width: 100%; pointer-events: none; }
 .item .emoji { font-size: 64px; line-height: 1; display: block; pointer-events: none; }
 .decor { z-index: 2; }
-.fish { z-index: 3; filter: drop-shadow(0 3px 4px rgba(0,0,0,.3)); }
+.fish {
+  z-index: 3;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.3));
+  transition: transform .35s ease;   /* da riba glatko naraste */
+}
 .dragging { z-index: 10; opacity: .9; }
 
 .delete-btn {
@@ -124,12 +149,13 @@ button.secondary { background: #b9a58c; }
   border-radius: 50%;
   background: #b30000; color: white;
   font-size: 12px;
-  opacity: 0;
-  transition: opacity .2s;
+  display: none;
 }
-.item:hover .delete-btn { opacity: 1; }
+.item.selected .delete-btn { display: block; }
+.item.selected { outline: 2px dashed rgba(255,255,255,.8); outline-offset: 4px; border-radius: 8px; }
 .delete-btn:hover { background: #ff0000; }
 #board.capturing .delete-btn { display: none; }
+#board.capturing .item.selected { outline: none; }
 
 .bubble {
   position: absolute; bottom: 10%;
@@ -141,8 +167,53 @@ button.secondary { background: #b9a58c; }
 }
 @keyframes rise { to { transform: translateY(-110vh); opacity: 0; } }
 
-.hint { font-size: 12px; color: #5b4636; margin: 6px 0 0; }
-footer { font-size: 13px; color: #5b4636; margin: 6px 10px 10px; }
+.food-sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: #fff5e6;
+  border: 2px dashed #8b5e3c;
+  border-radius: 12px;
+  padding: 8px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  color: #4b382a;
+}
+.food-sticker:hover { background: #f6d6ad; }
+.food-icon { font-size: 38px; line-height: 1; }
+
+.food-drag {
+  position: fixed;
+  font-size: 34px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 200;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.4));
+}
+
+.fish.target { filter: drop-shadow(0 0 10px #ffe66b); }
+.fish.eating { animation: glow .6s ease; }
+@keyframes glow {
+  50% { filter: drop-shadow(0 0 14px #ffe66b) brightness(1.2); }
+}
+
+.yum {
+  position: absolute;
+  z-index: 20;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+  pointer-events: none;
+  animation: yum 1s ease forwards;
+}
+@keyframes yum { to { transform: translateY(-40px); opacity: 0; } }
+
+.hint { font-size: 12px; color: #5b4636; margin: 6px 0 0; text-align: center; }
+footer { font-size: 13px; color: #5b4636; margin: 4px 10px 8px; }
+footer p { margin: 0; }
 
 .modal {
   position: fixed; inset: 0;
