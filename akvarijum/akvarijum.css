@@ -138,7 +138,7 @@ button.secondary { background: #b9a58c; }
 .fish {
   z-index: 3;
   filter: drop-shadow(0 3px 4px rgba(0,0,0,.3));
-  transition: transform .35s ease;   /* da riba glatko naraste */
+  transition: transform .35s ease; 
 }
 .dragging { z-index: 10; opacity: .9; }
 
@@ -182,12 +182,11 @@ button.secondary { background: #b9a58c; }
   color: #4b382a;
 }
 .food-sticker:hover { background: #f6d6ad; }
-.food-icon { font-size: 38px; line-height: 1; }
+.food-icon { width: 60px; pointer-events: none; }
 
 .food-drag {
   position: fixed;
-  font-size: 34px;
-  line-height: 1;
+  width: 50px;
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 200;
@@ -195,6 +194,36 @@ button.secondary { background: #b9a58c; }
 }
 
 .fish.target { filter: drop-shadow(0 0 10px #ffe66b); }
+
+.fish.hungry { filter: drop-shadow(0 3px 4px rgba(0,0,0,.3)) grayscale(.8) brightness(.85); }
+
+#night {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 10, 40, .6);
+  opacity: 0;
+  transition: opacity 1s;
+  pointer-events: none;
+  z-index: 5;
+}
+#board.night #night { opacity: 1; }
+#board.night .bubble {
+  z-index: 6;
+  border-color: #c8f6ff;
+  box-shadow: 0 0 8px #9ef0ff, inset 0 0 4px #9ef0ff;
+}
+
+.ripple {
+  position: absolute;
+  width: 20px; height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 6;
+  animation: ripple .6s ease-out forwards;
+}
+@keyframes ripple { to { transform: scale(5); opacity: 0; } }
 .fish.eating { animation: glow .6s ease; }
 @keyframes glow {
   50% { filter: drop-shadow(0 0 14px #ffe66b) brightness(1.2); }

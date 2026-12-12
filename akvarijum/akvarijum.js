@@ -21,10 +21,10 @@ const DECOR = [
 ];
 
 const SAND = [
-  { name: "Tamni", color: "#987640" },
-  { name: "Svijetli", color: "#dec58c" },
-  { name: "Bijeli", color: "#e5d9bb" },
-  { name: "Šljunak", color: "#939377" }
+  { name: "Tamni",    src: "slike/pijesak/pijesak2.jpg", color: "#514834" },
+  { name: "Svijetli", src: "slike/pijesak/pijesak1.jpg", color: "#e7cb8a" },
+  { name: "Bijeli",   src: "slike/pijesak/pijesak3.jpg", color: "#e8dab5" },
+  { name: "Šljunak",  src: "slike/pijesak/pijesak4.jpg", color: "#79796f" }
 ];
 
 const WATER_COLORS = ["#2a8fbd", "#1fb5a8", "#3d5fb8", "#6fc7e8"];
@@ -116,6 +116,8 @@ function addItem(kind, idx, saved) {
   el.dataset.flip = saved ? saved.flip : 1;
   el.dataset.vx = 0.6 + Math.random() * 0.8;
   el.dataset.phase = Math.random() * 6;
+  el.dataset.fed = Date.now();  
+  el.dataset.boost = 0;         
   el.appendChild(makeVisual(entry, kind === "fish" ? 110 : 90));
 
   const w = board.clientWidth, h = board.clientHeight;
@@ -177,8 +179,30 @@ function deselectAll() {
   board.querySelectorAll(".item.selected").forEach((x) => x.classList.remove("selected"));
 }
 board.addEventListener("pointerdown", (e) => {
-  if (e.target === board || e.target === sandEl) deselectAll();
+  if (e.target === board || e.target === sandEl) {
+    deselectAll();
+    const r = board.getBoundingClientRect();
+    scare(e.clientX - r.left, e.clientY - r.top);
+  }
 });
+
+function scare(x, y) {
+  const ripple = document.createElement("span");
+  ripple.className = "ripple";
+  ripple.style.left = x + "px";
+  ripple.style.top = y + "px";
+  board.appendChild(ripple);
+  ripple.addEventListener("animationend", () => ripple.remove());
+
+  document.querySelectorAll(".fish").forEach((f) => {
+    const cx = f.offsetLeft + f.offsetWidth / 2;
+    const cy = f.offsetTop + f.offsetHeight / 2;
+    if (Math.hypot(cx - x, cy - y) > 250) return;  
+    const awayRight = cx > x;
+    if ((+f.dataset.vx > 0) !== awayRight) flip(f); 
+    f.dataset.boost = 5;
+  });
+}
 
 function flip(el) {
   el.dataset.flip = -el.dataset.flip;
@@ -189,8 +213,11 @@ function flip(el) {
 function swim(t) {
   if (swimming) {
     const W = board.clientWidth;
+    const nightSlow = board.classList.contains("night") ? 0.4 : 1; 
     document.querySelectorAll(".fish:not(.dragging)").forEach((f) => {
-      const vx = +f.dataset.vx;
+      const boost = +f.dataset.boost;
+      f.dataset.boost = boost > 0.05 ? boost * 0.97 : 0;           
+      const vx = +f.dataset.vx * nightSlow * (1 + boost);
       let x = f.offsetLeft + vx;
       if (x < 0 || x > W - f.offsetWidth) { flip(f); x = Math.max(0, Math.min(x, W - f.offsetWidth)); }
       f.style.left = x + "px";
@@ -206,6 +233,24 @@ $("#swimBtn").addEventListener("click", (e) => {
   e.target.textContent = swimming ? "⏸ Zaustavi" : "▶ Pokreni";
 });
 
+$("#nightBtn").addEventListener("click", (e) => {
+  const night = board.classList.toggle("night");
+  e.target.textContent = night ? "Dan" : "Noć";
+});
+
+const HUNGRY_AFTER = 40000;  
+setInterval(() => {
+  if (!swimming) return;  
+  const now = Date.now();
+  document.querySelectorAll(".fish").forEach((f) => {
+    if (now - +f.dataset.fed < HUNGRY_AFTER) return;
+    f.classList.add("hungry");
+    const s = Math.max(0.5, +f.dataset.scale - 0.05);
+    f.dataset.scale = s.toFixed(2);
+    applyTransform(f);
+  });
+}, 5000);
+
 
 setInterval(() => {
   const b = document.createElement("span");
@@ -218,6 +263,7 @@ setInterval(() => {
 }, 900);
 
 
+const FOOD_SRC = "../images/ribice/kozica.png";
 function fishAt(x, y) {
   const all = [...board.querySelectorAll(".fish")].reverse(); 
   return all.find((f) => {
@@ -230,9 +276,11 @@ function feed(fish) {
   const s = Math.min(3, +fish.dataset.scale + 0.15);  
   fish.dataset.scale = s.toFixed(2);
   applyTransform(fish);
+  fish.dataset.fed = Date.now();    
+  fish.classList.remove("hungry");
 
   fish.classList.remove("eating");
-  void fish.offsetWidth;         
+  void fish.offsetWidth;
   fish.classList.add("eating");
 
   const yum = document.createElement("span");
@@ -246,9 +294,9 @@ function feed(fish) {
 
 $("#food").addEventListener("pointerdown", (e) => {
   e.preventDefault();
-  const piece = document.createElement("div");
+  const piece = document.createElement("img");
   piece.className = "food-drag";
-  piece.textContent = "🍤";
+  piece.src = FOOD_SRC;
   document.body.appendChild(piece);
   let target = null;
 
@@ -274,7 +322,6 @@ $("#food").addEventListener("pointerdown", (e) => {
   document.addEventListener("pointermove", move);
   document.addEventListener("pointerup", up);
 });
-
 
 function saveAquarium() {
   const items = [...board.querySelectorAll(".item")].map((el) => ({
