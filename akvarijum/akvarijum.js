@@ -21,10 +21,10 @@ const DECOR = [
 ];
 
 const SAND = [
-  { name: "Tamni",    src: "slike/pijesak/pijesak2.jpg", color: "#514834" },
-  { name: "Svijetli", src: "slike/pijesak/pijesak1.jpg", color: "#e7cb8a" },
-  { name: "Bijeli",   src: "slike/pijesak/pijesak3.jpg", color: "#e8dab5" },
-  { name: "Šljunak",  src: "slike/pijesak/pijesak4.jpg", color: "#79796f" }
+  { name: "Tamni",    src: "../images/pijesak/tamni.png", color: "#937c4a" },
+  { name: "Svijetli", src: "../images/pijesak/svijetli.png", color: "#e7cb8a" },
+  { name: "Bijeli",   src: "../images/pijesak/bijeli.png", color: "#e8dab5" },
+  { name: "Šljunak",  src: "../images/pijesak/sljunak.png", color: "#79796f" }
 ];
 
 const WATER_COLORS = ["#2a8fbd", "#1fb5a8", "#3d5fb8", "#6fc7e8"];
@@ -83,16 +83,20 @@ function markActive(gridId, idx) {
   document.querySelectorAll(`#${gridId} button`).forEach((b, i) => b.classList.toggle("on", i === idx));
 }
 
+
 function setSand(idx) {
   state.sand = idx;
   const s = SAND[idx];
+
   sandEl.style.backgroundColor = s.color;
-  sandEl.style.backgroundImage = "none";
-  const test = new Image();
-  test.onload = () => (sandEl.style.backgroundImage = `url('${s.src}')`);
-  test.src = s.src;
+  sandEl.style.backgroundImage = `url('${s.src}')`;
+  sandEl.style.backgroundSize = "100% 100%";
+  sandEl.style.backgroundPosition = "center";
+  sandEl.style.backgroundRepeat = "no-repeat";
+
   markActive("sandGrid", idx);
 }
+
 
 function setWater(color) {
   state.water = color;

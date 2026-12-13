@@ -1,7 +1,7 @@
 body {
   margin: 0;
   font-family: "Segoe UI", Tahoma, sans-serif;
-  background: #e3d7b4;
+  background: #e4e3ee;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -17,7 +17,7 @@ h1 {
 }
 
 button {
-  background: #8b5e3c;
+  background: #7894b0;
   color: white;
   border: none;
   border-radius: 8px;
@@ -26,9 +26,9 @@ button {
   cursor: pointer;
   transition: background 0.2s;
 }
-button:hover { background: #70472b; }
-button.active { background: #4b382a; }
-button.secondary { background: #b9a58c; }
+button:hover { background: #2b3f70; }
+button.active { background: #2a324b; }
+button.secondary { background: #8e88e7; }
 
 .layout {
   flex: 1;
@@ -53,7 +53,7 @@ button.secondary { background: #b9a58c; }
 .panel h2 {
   margin: 4px 0 8px;
   font-size: 18px;
-  color: #4b382a;
+  color: #3d41b1;
   border-bottom: 2px solid #cbb89a;
   padding-bottom: 4px;
 }
