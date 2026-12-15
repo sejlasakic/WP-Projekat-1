@@ -387,10 +387,12 @@ $("#mailBtn").addEventListener("click", () => { modal.hidden = false; mailInput.
 $("#mailCancel").addEventListener("click", () => { modal.hidden = true; mailInput.value = ""; });
 $("#mailSend").addEventListener("click", () => {
   if (!mailInput.checkValidity() || !mailInput.value) { mailInput.reportValidity(); return; }
+  const to = encodeURIComponent(mailInput.value);
   const subject = encodeURIComponent("Moj akvarijum");
-  const body = encodeURIComponent("Pogledaj moj akvarijum! (Priloži sliku koju si snimio/la kao PNG.)");
-  window.location.href = `mailto:${mailInput.value}?subject=${subject}&body=${body}`;
+  const body = encodeURIComponent("Pogledaj moj akvarijum! (Priloži sliku koju si snimio/la kao PNG.)")
+  window.open(`https://mail.google.com/mail/?view=cm&to=${to}&su=${subject}&body=${body}`, "_blank");
   modal.hidden = true;
+  mailInput.value = "";
 });
 
 setWater(WATER_COLORS[0]);
